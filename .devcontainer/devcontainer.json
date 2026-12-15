@@ -1,0 +1,27 @@
+{
+  "name": "CloudPC Free - XFCE + noVNC",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  "overrideCommand": false,
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Linux Desktop (noVNC)",
+      "onAutoForward": "openBrowser",
+      "visibility": "private",
+      "protocol": "http"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 4
+  },
+  "containerEnv": {
+    "DISPLAY": ":1",
+    "VNC_RESOLUTION": "1280x800"
+  },
+  "postStartCommand": "bash .devcontainer/start-desktop.sh",
+  "waitFor": "postStartCommand",
+  "shutdownAction": "stopContainer"
+}
